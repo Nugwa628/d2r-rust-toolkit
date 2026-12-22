@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650" role="img" aria-labelledby="t d">
+  <title id="t">d2r-rust-toolkit architecture</title>
+  <desc id="d">How Track A mod development and Track B D2RLoader porting flow through AI agents, 14 skills, 20 upstream-vs-fork knowledge pages, the stdlib rustkit CLI, and the 5andr0 D2R Rust stack without mixing AGPL or game files into this MIT repo.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16110e"/>
+      <stop offset="1" stop-color="#0b0908"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#e09a43"/>
+    </marker>
+    <marker id="arrDim" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#7d6a4c"/>
+    </marker>
+    <style>
+      .box  { fill: #1b1511; stroke: #6e4c1e; stroke-width: 1.5; }
+      .hot  { fill: #251a11; stroke: #de8a38; stroke-width: 2; }
+      .ext  { fill: #121519; stroke: #4b5866; stroke-width: 1.5; stroke-dasharray: 6 4; }
+      .chip { fill: #2c2016; stroke: #8d6426; stroke-width: 1; }
+      .h    { font: 700 16.5px Georgia, "Times New Roman", serif; fill: #f2c466; }
+      .hs   { font: 700 15px Georgia, "Times New Roman", serif; fill: #f2c466; }
+      .t    { font: 12.8px "Segoe UI", Helvetica, Arial, sans-serif; fill: #ddd0b6; }
+      .m    { font: 12.8px Consolas, Menlo, monospace; fill: #ff9d52; }
+      .dim  { font: 11.8px "Segoe UI", Helvetica, Arial, sans-serif; fill: #917f64; }
+      .lane { font: 700 11.5px "Segoe UI", Helvetica, Arial, sans-serif; fill: #917f64; letter-spacing: 2px; }
+      .a    { stroke: #e09a43; stroke-width: 1.8; fill: none; marker-end: url(#arr); }
+      .ad   { stroke: #7d6a4c; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#arrDim); }
+    </style>
+  </defs>
+
+  <rect width="1200" height="650" fill="url(#bg)"/>
+  <rect x="8" y="8" width="1184" height="634" fill="none" stroke="#3c2a14"/>
+
+  <text class="lane" x="28" y="34">AGENT LAYER (MIT TOOLKIT)</text>
+  <text class="lane" x="28" y="264">CLI, VERIFICATION &amp; PORTING TOOLS</text>
+  <text class="lane" x="28" y="490">EXTERNAL TARGETS &amp; LICENSE BOUNDARIES</text>
+
+  <!-- Row 1 -->
+  <rect class="box" x="28" y="48" width="224" height="156" rx="10"/>
+  <text class="h" x="44" y="78">Two Equal Tracks</text>
+  <text class="m" x="44" y="106">Track A</text>
+  <text class="t" x="44" y="124">Tier 1–3 mods, testing,</text>
+  <text class="t" x="44" y="140">QUIC realms &amp; releases</text>
+  <text class="m" x="44" y="166">Track B</text>
+  <text class="t" x="44" y="184">Port D2RLoader → Rust</text>
+
+  <rect class="hot" x="296" y="40" width="572" height="172" rx="12"/>
+  <text class="h" x="316" y="70">AI Coding Agent (Claude Code · Codex · Antigravity)</text>
+  <rect class="chip" x="316" y="86" width="170" height="108" rx="8"/>
+  <text class="m" x="330" y="110">.agents/skills/</text>
+  <text class="t" x="330" y="132">14 compact skills</text>
+  <text class="t" x="330" y="150">(&lt;= 550 tokens each)</text>
+  <text class="dim" x="330" y="178">4 shared · 5 A · 5 B</text>
+
+  <rect class="chip" x="497" y="86" width="170" height="108" rx="8"/>
+  <text class="m" x="511" y="110">knowledge/</text>
+  <text class="t" x="511" y="132">20 indexed pages</text>
+  <text class="t" x="511" y="150">[UPSTREAM] vs [FORK]</text>
+  <text class="dim" x="511" y="178">cited byte-bounded get</text>
+
+  <rect class="chip" x="678" y="86" width="170" height="108" rx="8"/>
+  <text class="m" x="692" y="110">status/ &amp; docs/</text>
+  <text class="t" x="692" y="132">46 upstream PRs</text>
+  <text class="t" x="692" y="150">10 fork capabilities</text>
+  <text class="dim" x="692" y="178">clean-room &amp; privacy</text>
+
+  <rect class="box" x="912" y="48" width="260" height="156" rx="10"/>
+  <text class="h" x="928" y="78">Multi-Lane Workflow</text>
+  <text class="t" x="928" y="106">Seams-first Wave 0,</text>
+  <text class="t" x="928" y="124">disjoint worktree lanes,</text>
+  <text class="t" x="928" y="142">cold review (2-cycle cap)</text>
+  <text class="m" x="928" y="168">docs/ai-workflow.md</text>
+  <text class="m" x="928" y="188">templates/</text>
+
+  <path class="a" d="M252 126H292"/>
+  <path class="ad" d="M908 126H872"/>
+
+  <!-- Arrows Row 1 -> Row 2 -->
+  <path class="a" d="M390 212V236H135V276"/>
+  <path class="a" d="M460 212V276"/>
+  <path class="a" d="M582 212V276"/>
+  <path class="a" d="M710 212V236H825V276"/>
+  <path class="a" d="M790 212V226H1060V276"/>
+
+  <!-- Row 2 -->
+  <rect class="box" x="28" y="280" width="214" height="154" rx="10"/>
+  <text class="m" x="44" y="308">rustkit/ CLI</text>
+  <text class="t" x="44" y="332">knowledge · lane · tsv</text>
+  <text class="t" x="44" y="350">validate · check-manifest</text>
+  <text class="t" x="44" y="372">triage (D2RLoader scan)</text>
+  <text class="t" x="44" y="390">export (atomic d2-mod)</text>
+  <text class="dim" x="44" y="418">Python 3.9+ stdlib only</text>
+
+  <rect class="box" x="258" y="280" width="214" height="154" rx="10"/>
+  <text class="m" x="274" y="308">3-Tier Templates</text>
+  <text class="t" x="274" y="332">Tier 1: mod.toml overlays</text>
+  <text class="t" x="274" y="350">Tier 2: MIT Wasm SDK</text>
+  <text class="t" x="274" y="372">Tier 3: 7 double-opt-in</text>
+  <text class="t" x="274" y="390">server/client builtins</text>
+  <text class="dim" x="274" y="418">templates/mods/</text>
+
+  <rect class="box" x="488" y="280" width="214" height="154" rx="10"/>
+  <text class="m" x="504" y="308">Testing &amp; Parity</text>
+  <text class="t" x="504" y="332">drlg_parity.py · run_golden</text>
+  <text class="t" x="504" y="350">rule-gates-audit.sh · spa1</text>
+  <text class="t" x="504" y="372">run_xvfb_client.py</text>
+  <text class="t" x="504" y="390">(D2R_AUDIO_OFFLINE=44100)</text>
+  <text class="dim" x="504" y="418">10-tier offline-first pyramid</text>
+
+  <rect class="box" x="718" y="280" width="214" height="154" rx="10"/>
+  <text class="m" x="734" y="308">Hygiene &amp; Budgets</text>
+  <text class="t" x="734" y="332">check_public.py + hooks</text>
+  <text class="t" x="734" y="350">audit_repo_identities.sh</text>
+  <text class="t" x="734" y="372">context_budget · benchmark</text>
+  <text class="t" x="734" y="390">layout_ratchet · doctor.py</text>
+  <text class="dim" x="734" y="418">0 PII · 0 private terms</text>
+
+  <rect class="box" x="948" y="280" width="224" height="154" rx="10"/>
+  <text class="m" x="964" y="308">Realm &amp; Release</text>
+  <text class="t" x="964" y="332">local-realm-up.sh (PG16)</text>
+  <text class="t" x="964" y="350">brand-realm.example.json</text>
+  <text class="t" x="964" y="372">changelog.py · sync_pins</text>
+  <text class="t" x="964" y="390">verify_release_binaries.py</text>
+  <text class="dim" x="964" y="418">Artifact Signing + CDN</text>
+
+  <!-- Row 3 -->
+  <rect class="ext" x="28" y="504" width="214" height="122" rx="10"/>
+  <text class="hs" x="44" y="532">Your D2R Install</text>
+  <text class="t" x="44" y="556">read-only CASC (D2R_GAME)</text>
+  <text class="t" x="44" y="574">separate writable cache</text>
+  <text class="dim" x="44" y="608">never committed to git</text>
+
+  <rect class="ext" x="258" y="504" width="214" height="122" rx="10"/>
+  <text class="hs" x="274" y="532">5andr0 Stack (AGPL)</text>
+  <text class="t" x="274" y="556">d2r-engine · d2r-client</text>
+  <text class="t" x="274" y="574">d2-server · d2-gateway</text>
+  <text class="dim" x="274" y="608">d2-proto · separate checkouts</text>
+
+  <rect class="hot" x="488" y="504" width="214" height="122" rx="10"/>
+  <text class="hs" x="504" y="532">Your Mod / Port Repo</text>
+  <text class="t" x="504" y="556">mods/&lt;id&gt;/mod.toml + data/</text>
+  <text class="t" x="504" y="574">MIT Wasm + upstream-pr/*</text>
+  <text class="dim" x="504" y="608">validated + parity-tested</text>
+
+  <rect class="ext" x="718" y="504" width="214" height="122" rx="10"/>
+  <text class="hs" x="734" y="532">QUIC Realm &amp; CDN</text>
+  <text class="t" x="734" y="556">d2-node/1 · 280B tickets</text>
+  <text class="t" x="734" y="574">immutable releases/&lt;ver&gt;/</text>
+  <text class="dim" x="734" y="608">channels/*.json flipped last</text>
+
+  <rect class="box" x="948" y="504" width="224" height="122" rx="10"/>
+  <text class="hs" x="964" y="532">Players &amp; Hosts</text>
+  <text class="t" x="964" y="556">d2r-mod-launcher (signed)</text>
+  <text class="t" x="964" y="574">SP, Online &amp; Host Game Node</text>
+  <text class="dim" x="964" y="608">Linux native + Windows x64</text>
+
+  <!-- Arrows Row 2 <-> Row 3 -->
+  <path class="ad" d="M115 500V438"/>
+  <path class="a" d="M175 434V466H545V500"/>
+  <path class="a" d="M365 434V500"/>
+  <path class="a" d="M595 434V500"/>
+  <path class="a" d="M825 434V468H640V500"/>
+  <path class="a" d="M1060 434V466H825V500"/>
+  <path class="a" d="M1060 434V500"/>
+  <path class="ad" d="M936 565H944"/>
+</svg>

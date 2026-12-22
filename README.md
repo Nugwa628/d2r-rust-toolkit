@@ -1,25 +1,31 @@
 <p align="center">
-  <b>d2r-rust-toolkit</b><br>
-  Build, test, operate, and port Diablo II: Resurrected mods on the <b>5andr0 D2R Rust stack</b> with AI agents.
+  <img src="docs/images/banner.svg" alt="d2r-rust-toolkit: build, operate, and port Diablo II: Resurrected mods on the 5andr0 Rust stack with AI agents" width="100%">
+</p>
+
+<p align="center">
+  <b>Build, test, operate, and port Diablo II: Resurrected mods on the 5andr0 D2R Rust stack.</b><br>
+  Equal weight on <b>Track A</b> (native Rust-stack modding, testing, QUIC realms &amp; releases) and
+  <b>Track B</b> (porting existing D2RLoader mods, grounded in the <b>Median XL 2012</b> case study).
 </p>
 
 <p align="center">
   <a href="https://github.com/Nugwa628/d2r-rust-toolkit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nugwa628/d2r-rust-toolkit/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-c8913a"></a>
-  <img alt="Python 3.9+ stdlib" src="https://img.shields.io/badge/python-3.9%2B%20stdlib-3776ab">
-  <img alt="Linux-first" src="https://img.shields.io/badge/Linux-first%20%2B%20Windows%20cross--build-fcc624">
+  <img alt="Python 3.9+ stdlib" src="https://img.shields.io/badge/python-3.9%2B%20stdlib-3776ab?logo=python&logoColor=white">
+  <img alt="5andr0 Rust stack" src="https://img.shields.io/badge/stack-5andr0%20D2R%20Rust-de5825?logo=rust&logoColor=white">
+  <img alt="Linux Vulkan + Windows" src="https://img.shields.io/badge/platform-Linux%20Vulkan%20%2B%20Windows-2f6f4e">
+  <a href="status/upstream-vs-fork.json"><img alt="Upstream PRs tracked" src="https://img.shields.io/badge/upstream%20PRs-46%20tracked-8b4a1a"></a>
 </p>
 
 <p align="center">
   <a href="#two-equal-tracks">Two tracks</a> ·
+  <a href="#what-you-can-do">What you can do</a> ·
   <a href="#quick-start-track-a-develop-test-and-operate">Track A quick start</a> ·
   <a href="#quick-start-track-b-port-a-d2rloader-mod">Track B quick start</a> ·
-  <a href="#repo-map">Repo map</a> ·
-  <a href="#skills-14">Skills</a> ·
-  <a href="#knowledge-index-20-pages">Knowledge</a> ·
+  <a href="#skills-14">Skills (14)</a> ·
+  <a href="#knowledge-index-20-pages">Knowledge (20)</a> ·
   <a href="#how-the-ai-workflow-works">AI workflow</a> ·
-  <a href="#keeping-your-repo-clean">Privacy scan</a> ·
-  <a href="#license-and-credits">License &amp; credits</a>
+  <a href="#faq">FAQ</a>
 </p>
 
 ---
@@ -33,12 +39,16 @@
 Modeled on [Nugwa628/d2rAI-toolkit](https://github.com/Nugwa628/d2rAI-toolkit) and distilled from a full-scale port of
 **Median XL 2012** to the Rust stack, this repository replaces Windows-only binary patching and Ghidra RVAs with direct
 Rust-source workflows, explicit **`[UPSTREAM]` vs `[FORK]` vs `[PR OPEN]`** provenance tagging, muted headless Vulkan
-`Xvfb` verification, and clean-room MIT/AGPL boundary discipline.
+`Xvfb` verification, and strict MIT/AGPL clean-room boundaries:
 
 - **Zero Blizzard game files, extracted tables, saves, dumps, or screenshots** are stored here.
 - **Zero AGPL-3.0 code** is copied from `5andr0`'s repositories or `wasm-gate`; this toolkit stays MIT-licensed and
   documents, invokes, or wraps external checkouts cleanly.
 - **Python 3.9+ standard library only** (`tiktoken==0.12.0` is optional / CI-only for token-budget accounting).
+
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="d2r-rust-toolkit architecture: Track A and Track B through AI agents, 14 skills, 20 knowledge pages, rustkit CLI, and the external 5andr0 Rust stack" width="100%">
+</p>
 
 ## Two equal tracks
 
@@ -46,7 +56,7 @@ Rust-source workflows, explicit **`[UPSTREAM]` vs `[FORK]` vs `[PR OPEN]`** prov
 <tr>
 <td width="50%" valign="top">
 
-### Track A — Develop, test, and operate on the Rust stack
+### 🦀 Track A — Develop, test, and operate on the Rust stack
 Author Tier 1 data/overlay mods (`mod.toml`, TSV tables, strings, `[[asset_overlays]]`), Tier 2 Wasm plugins
 (`d2r-mod-sdk`, 15 hostcalls, `wasm-gate` fuel checks), or Tier 3 Rust builtins (`ModPlugin`, `ModWorldBridge`,
 `SessionPolicy`). Debug rendering/audio/input, benchmark frame times under muted Linux Vulkan `Xvfb`, run multi-node
@@ -59,7 +69,7 @@ QUIC + PostgreSQL 16 realms, and build signed Windows releases for `d2r-mod-laun
 </td>
 <td width="50%" valign="top">
 
-### Track B — Port an existing D2RLoader mod
+### 📜 Track B — Port an existing D2RLoader mod
 Migrate a creator-authorized D2RLoader mod (tables, strings, extended saves, C++ PluginSDK hooks, `srvdofunc` slots
 `172..190`, custom UI/art, and feature mods) onto the Rust stack using the **Median XL 2012** worked case study.
 Inventory and classify every mechanism into Tier 1/2/3 or engine changes, verify DRLG and gameplay parity with goldens
@@ -68,6 +78,66 @@ and rule-gates, separate clean upstream PRs, and sync `5andr0` `upstream/main` c
 → [Porting roadmap](knowledge/porting-d2rloader-mods.md) · [Mapping matrix](knowledge/d2rloader-to-rust-mapping.md) ·
 [Data profiles &amp; limits](knowledge/data-profiles-vfs-and-limits.md) · [Saves](knowledge/saves-migration-and-refusals.md) ·
 [Upstream PRs](knowledge/upstream-pr-and-sync-playbook.md)
+
+</td>
+</tr>
+</table>
+
+## What you can do
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🧱 3-tier mod authoring &amp; validation
+Validate `mod.toml` manifests (catching undocumented fields, server double opt-in, and `mods-state.json` traps) and
+profile-aware Excel `.txt` tables offline with `rustkit check-manifest` and `rustkit validate`.
+→ [mod.toml reference](knowledge/mod-toml-reference.md) · [Wasm SDK &amp; fuel](knowledge/wasm-sdk-and-fuel.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🧭 Triage &amp; export a D2RLoader mod
+Run read-only `rustkit triage` to detect `>511` / `>1022` stat ceilings, custom skill slots, cube ops, DLLs, and save
+headers, then package clean overlays atomically with `rustkit export`.
+→ [D2RLoader mapping](knowledge/d2rloader-to-rust-mapping.md) · [Feature mods](knowledge/porting-feature-mods-and-community.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🧪 Verify offline first, then muted Vulkan Xvfb
+Climb a 10-tier test pyramid: unit tests, C++20 TSV goldens (`run_golden.py`), 138-level DRLG parity (`drlg_parity.py`),
+`wasm-gate`, and strictly muted Linux Vulkan `Xvfb` (`run_xvfb_client.py` with `D2R_AUDIO_OFFLINE=44100`).
+→ [Test pyramid &amp; Xvfb](knowledge/test-pyramid-and-linux-xvfb.md) · [Display &amp; perf](knowledge/display-input-and-perf.md)
+
+</td>
+<td width="50%" valign="top">
+
+### 🌐 Run QUIC realms &amp; signed releases
+Stand up rootless PostgreSQL 16 + `d2-gateway` + multi-node `d2-server` realms (`local-realm-up.sh`), verify signed
+Windows launchers &amp; PE `.rsrc` icons (`verify_release_binaries.py`), and publish immutable CDN channels safely.
+→ [Realm &amp; multi-node ops](knowledge/realm-multinode-ops.md) · [Launcher &amp; release](knowledge/launcher-build-release.md)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+### 🔀 Upstreaming &amp; fork provenance tracking
+Author clean Median-free `upstream-pr/*` branches on `5andr0` `upstream/main` with `SharedBytes` API compatibility,
+run DAG-ordered sync waves, and track all 46 upstream PRs via `check_upstream_status.py`.
+→ [Upstream PR playbook](knowledge/upstream-pr-and-sync-playbook.md) · [Status catalog](status/upstream-vs-fork.json)
+
+</td>
+<td width="50%" valign="top">
+
+### 🛡️ Parallel lanes &amp; zero-leak privacy
+Dispatch seams-first parallel agent lanes with independent review, enforce strict token budgets (`context_budget.py`),
+and block emails, IPs, paths, secrets, and private words with `check_public.py` across `pre-commit`, `commit-msg`, and
+`pre-push`.
+→ [AI workflow](docs/ai-workflow.md) · [Keeping your repo clean](#keeping-your-repo-clean)
 
 </td>
 </tr>

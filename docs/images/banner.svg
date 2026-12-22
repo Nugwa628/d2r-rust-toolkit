@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="t d">
+  <title id="t">d2r-rust-toolkit</title>
+  <desc id="d">Banner: d2r-rust-toolkit in forged gold and ember lettering on dark gothic stone, with a runic Rust gear and blade emblem.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#181310"/>
+      <stop offset="0.55" stop-color="#100c0a"/>
+      <stop offset="1" stop-color="#090706"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0.38"/>
+      <stop offset="0.45" stop-color="#d47222" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#c8741a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="titleGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e89b3c" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#e89b3c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4cc"/>
+      <stop offset="0.42" stop-color="#ebba58"/>
+      <stop offset="0.56" stop-color="#b9781f"/>
+      <stop offset="1" stop-color="#f2c466"/>
+    </linearGradient>
+    <linearGradient id="ember" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd5a6"/>
+      <stop offset="0.45" stop-color="#f48438"/>
+      <stop offset="0.72" stop-color="#c94b18"/>
+      <stop offset="1" stop-color="#ff9d52"/>
+    </linearGradient>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c8913a" stop-opacity="0"/>
+      <stop offset="0.15" stop-color="#e88a3a"/>
+      <stop offset="0.5" stop-color="#f2c466"/>
+      <stop offset="0.85" stop-color="#e88a3a"/>
+      <stop offset="1" stop-color="#c8913a" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="stone" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M0 22h44M22 0v22M0 44h44M44 22v22" stroke="#ffffff" stroke-opacity="0.024" fill="none"/>
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="330" fill="url(#bg)"/>
+  <rect width="1280" height="330" fill="url(#stone)"/>
+  <ellipse cx="770" cy="155" rx="430" ry="120" fill="url(#titleGlow)"/>
+
+  <!-- gothic outer & inner frame -->
+  <rect x="14" y="14" width="1252" height="302" fill="none" stroke="#755020" stroke-width="2"/>
+  <rect x="22" y="22" width="1236" height="286" fill="none" stroke="#3c2a14" stroke-width="1"/>
+  <g fill="#c8913a">
+    <path d="M14 14h24L14 38z"/>
+    <path d="M1266 14h-24l24 24z"/>
+    <path d="M14 316h24l-24-24z"/>
+    <path d="M1266 316h-24l24-24z"/>
+  </g>
+  <g fill="#e88a3a" opacity="0.7">
+    <circle cx="38" cy="38" r="2.2"/>
+    <circle cx="1242" cy="38" r="2.2"/>
+    <circle cx="38" cy="292" r="2.2"/>
+    <circle cx="1242" cy="292" r="2.2"/>
+  </g>
+
+  <!-- emblem: forged Rust gear + rune circle + sanctuary blade -->
+  <g transform="translate(184 165)">
+    <circle r="128" fill="url(#glow)"/>
+
+    <!-- 12 gear teeth (forged Rust homage) -->
+    <g fill="#2b1b11" stroke="#c8913a" stroke-width="1.6">
+      <rect x="-9" y="-104" width="18" height="16" rx="2"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(30)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(60)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(90)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(120)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(150)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(180)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(210)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(240)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(270)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(300)"/>
+      <rect x="-9" y="-104" width="18" height="16" rx="2" transform="rotate(330)"/>
+    </g>
+
+    <!-- outer gear ring & inner rune dial -->
+    <circle r="90" fill="#140e0a" stroke="url(#gold)" stroke-width="2.5"/>
+    <circle r="79" fill="none" stroke="#6b4a1c" stroke-width="1" stroke-dasharray="2 6"/>
+    <circle r="60" fill="#100b08" stroke="#e88a3a" stroke-width="1.5"/>
+
+    <!-- cardinal rivets -->
+    <g fill="#f09848" stroke="#5a3010" stroke-width="1">
+      <circle cx="0" cy="-70" r="3.4"/>
+      <circle cx="70" cy="0" r="3.4"/>
+      <circle cx="0" cy="70" r="3.4"/>
+      <circle cx="-70" cy="0" r="3.4"/>
+    </g>
+
+    <!-- diagonal runic marks -->
+    <g fill="none" stroke="#c8913a" stroke-width="1.5" stroke-linecap="round">
+      <path d="M46 -52l8 2-2 8"/>
+      <path d="M-46 52l-8-2 2-8"/>
+      <path d="M52 46l-2 8-8-2"/>
+      <path d="M-52 -46l2-8 8 2"/>
+    </g>
+
+    <!-- central blade + ember core -->
+    <g>
+      <path d="M0 -52l8 13v58l-8 11-8-11v-58z" fill="url(#gold)" stroke="#5a3a10" stroke-width="1.1"/>
+      <path d="M0 -47v78" stroke="#7a4f14" stroke-width="1.1"/>
+      <path d="M-24 19h48l-7 7h-34z" fill="url(#ember)" stroke="#5a2a0c" stroke-width="1"/>
+      <rect x="-3.5" y="26" width="7" height="16" fill="#6b4a1c"/>
+      <circle cy="47" r="5.5" fill="url(#ember)" stroke="#5a2a0c" stroke-width="1"/>
+    </g>
+
+    <!-- circuit traces (AI-assisted engineering) -->
+    <g stroke="#ff9d52" stroke-width="1.3" fill="none" opacity="0.85">
+      <path d="M-26 -20h-14v-12"/><circle cx="-40" cy="-34" r="2.4" fill="#ffb347"/>
+      <path d="M26 -12h14v14"/><circle cx="40" cy="4" r="2.4" fill="#ffb347"/>
+      <path d="M-26 6h-16"/><circle cx="-44" cy="6" r="2.4" fill="#ffb347"/>
+      <path d="M26 -30h12"/><circle cx="40" cy="-30" r="2.4" fill="#ffb347"/>
+    </g>
+  </g>
+
+  <!-- title & subtitle -->
+  <g font-family="Cinzel, 'Trajan Pro', 'Cormorant Garamond', Georgia, 'Times New Roman', serif" text-anchor="start">
+    <text x="342" y="154" font-size="88" font-weight="700" letter-spacing="3" fill="#000000" opacity="0.65" filter="url(#soft)">d2r-rust-toolkit</text>
+    <text x="340" y="150" font-size="88" font-weight="700" letter-spacing="3" fill="url(#gold)" stroke="#3a2408" stroke-width="1">d2r-<tspan fill="url(#ember)">rust</tspan>-toolkit</text>
+    <rect x="342" y="176" width="860" height="2" fill="url(#rule)"/>
+    <text x="344" y="216" font-size="20.5" letter-spacing="2.2" fill="#e2d2b4">BUILD, OPERATE, AND PORT MODS ON THE 5ANDR0 D2R RUST STACK</text>
+    <text x="344" y="252" font-size="16" letter-spacing="1.4" fill="#a89476" font-family="'Segoe UI', Helvetica, Arial, sans-serif">Track A: Tier 1–3 mods, Wasm SDK, muted Vulkan Xvfb, QUIC realms &amp; releases</text>
+    <text x="344" y="278" font-size="16" letter-spacing="1.4" fill="#a89476" font-family="'Segoe UI', Helvetica, Arial, sans-serif">Track B: D2RLoader → Rust porting playbook · Median XL 2012 case study · MIT</text>
+  </g>
+</svg>
