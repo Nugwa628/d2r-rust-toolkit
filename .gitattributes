@@ -1,0 +1,8 @@
+# Hook and shell scripts run under POSIX sh: keep LF endings on every platform
+hooks/*.sh text eol=lf
+tools/hooks/* text eol=lf
+*.sh text eol=lf
+
+# Workflow templates and GitHub Actions YAML: LF on every platform
+.github/workflows/*.yml text eol=lf
+templates/workflows/*.yml text eol=lf

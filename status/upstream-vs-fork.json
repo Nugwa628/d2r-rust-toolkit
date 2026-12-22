@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "snapshot_date": "2026-12-22",
+  "upstream_owner": "5andr0",
+  "repos": [
+    "d2-proto",
+    "d2-server",
+    "d2-gateway",
+    "d2r-engine",
+    "d2r-client",
+    "d2r-mod-launcher"
+  ],
+  "upstream_prs": [
+    {
+      "repo": "d2-proto",
+      "pr": 1,
+      "slug": "fix/wasm-retire-trapped-instance",
+      "status": "open",
+      "category": "wasm",
+      "notes": "Retire trapped WASM plugin instance; MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2-proto",
+      "pr": 2,
+      "slug": "upstream-pr/wasm-callback-cross-thread-lock",
+      "status": "open",
+      "category": "wasm",
+      "notes": "Cross-thread WASM callback lock, reject same-thread re-entry (1f, +1222/-34); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2-proto",
+      "pr": 3,
+      "slug": "upstream-pr/levels-duplicate-waypoint-tolerance",
+      "status": "open",
+      "category": "data",
+      "notes": "Allow distinct levels to share a waypoint index in WaypointLevels::parse (1f, +37/-6); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2-server",
+      "pr": 1,
+      "slug": "upstream-pr/starter-zero-durability",
+      "status": "open",
+      "category": "gameplay",
+      "notes": "Omit current durability on zero-durability starter items (1f, +105/-3); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2-server",
+      "pr": 2,
+      "slug": "upstream-pr/arrival-load-protection",
+      "status": "closed",
+      "category": "gameplay",
+      "notes": "12s bounded arrival grace on non-town transitions (11f, +434/-22); closed by owner on 2026-12-18 (remote branch deleted; too invasive for vanilla upstream)."
+    },
+    {
+      "repo": "d2-server",
+      "pr": 3,
+      "slug": "upstream-pr/dev-menu-chat-debug-commands",
+      "status": "open",
+      "category": "dev-tools",
+      "notes": "Host-gated debug chat slash commands (/god, /gold, etc.) with dead-player guard (17f, +1160/-20); MERGEABLE."
+    },
+    {
+      "repo": "d2-server",
+      "pr": 4,
+      "slug": "upstream-pr/static-path-monster-transition",
+      "status": "open",
+      "category": "gameplay",
+      "notes": "Skip dynamic-path work for monsters without a dynamic path (3f, +85/-17; Sweep 2 P0)."
+    },
+    {
+      "repo": "d2-server",
+      "pr": 5,
+      "slug": "upstream-pr/pspell3-permanent-consumables",
+      "status": "open",
+      "category": "gameplay",
+      "notes": "Apply pSpell=3 consumables to any stat and keep saved counters (32f, +731/-79; Sweep 2 P1)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 1,
+      "slug": "feat/native-linux-vulkan",
+      "status": "merged",
+      "category": "rendering",
+      "notes": "Native Linux Vulkan world rendering and Naga terrain compute (commit 7506b0b, merged 2026-12-17)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 2,
+      "slug": "fix/single-room-maze-warp-scan",
+      "status": "open",
+      "category": "drlg",
+      "notes": "Single-room maze warp scan fix in d2r-map/src/generation/warps.rs; MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 3,
+      "slug": "upstream-pr/hero-component-gfx-and-readiness",
+      "status": "open",
+      "category": "rendering",
+      "notes": "Component alternategfx wearable rows and fallback readiness (10f, +290/-32); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 4,
+      "slug": "upstream-pr/cache-particle-catalogue-across-worlds",
+      "status": "open",
+      "category": "perf",
+      "notes": "Cross-world particle Catalogue cache and DirectSession::uber single-flight (7f, +778/-46); MERGEABLE (rebased 05527e2)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 5,
+      "slug": "upstream-pr/shader-cache-and-translator-pool",
+      "status": "open",
+      "category": "perf",
+      "notes": "Bounded decoded shader RAM LRU and persistent translator pool (3f, +1516/-153); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 6,
+      "slug": "upstream-pr/legacy-harrogath-tile-bounds",
+      "status": "open",
+      "category": "legacy-2d",
+      "notes": "Skip hidden/blank/KillEdge DS1 tiles and keyed seed-tile match (4f, +385/-58); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 7,
+      "slug": "upstream-pr/monster-fallback-and-camp-light-budget",
+      "status": "open",
+      "category": "rendering",
+      "notes": "Killable/selectable flags, rest-pose fallback, and 128-light camp budget (5f, +246/-47); MERGEABLE (rebased f54a30e)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 8,
+      "slug": "upstream-pr/waypoints-duplicate-tolerance",
+      "status": "open",
+      "category": "data",
+      "notes": "Keep first row on repeated waypoint index in waypoints_panel (2f, +23/-2); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 9,
+      "slug": "upstream-pr/item-empty-id-runeword-and-op-base",
+      "status": "open",
+      "category": "data",
+      "notes": "Blank *ID quality rows, runeword match, op_base, and HD socket fit (7f, +659/-62); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 10,
+      "slug": "upstream-pr/cache-particle-pairs-across-worlds",
+      "status": "open",
+      "category": "perf",
+      "notes": "Cross-world ShaderPair/ShaderPairGpu cache delivering 9.0x catlap1177 speedup (9f, +1206/-48); MERGEABLE (rebased e852897)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 11,
+      "slug": "upstream-pr/monfx-spawn-object-generic",
+      "status": "open",
+      "category": "rendering",
+      "notes": "Load SpawnObjectEffect entity JSON for any monster timeline (1f, +159/-6); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 12,
+      "slug": "upstream-pr/floorless-monster-ground-height",
+      "status": "open",
+      "category": "rendering",
+      "notes": "Fall back to 0.0 unit ground height on floorless worlds (3f, +282/-21); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 13,
+      "slug": "upstream-pr/unique-hd-icon-fallback",
+      "status": "open",
+      "category": "ui",
+      "notes": "Normalize quality HD icon keys and fall back to base HD art (1f, +265/-53); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 14,
+      "slug": "upstream-pr/auralencalc-skill-calc-eval",
+      "status": "open",
+      "category": "gameplay",
+      "notes": "Evaluate skills.txt auralencalc via extended eval_skill_calc (5f, +356/-70); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 15,
+      "slug": "upstream-pr/geometry-light-only-casts",
+      "status": "open",
+      "category": "rendering",
+      "notes": "Bind GeometryLight-only cast programs and keep live lights past range (5f, +445/-7); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 16,
+      "slug": "upstream-pr/legacy-gpu-lighting-and-dt1-spans",
+      "status": "open",
+      "category": "perf",
+      "notes": "Defer Legacy 2D lighting to GPU and precompute DT1 opaque row spans (6f, +2184/-324); MERGEABLE (Perf Wave 1)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 17,
+      "slug": "upstream-pr/tile-bin-spotlights-and-stable-light-order",
+      "status": "open",
+      "category": "perf",
+      "notes": "Conservative spotlight tile-binning and stable light order (2f, +562/-158); MERGEABLE (Perf Wave 1)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 18,
+      "slug": "upstream-pr/ui-single-pass-shaping-and-monster-color-codes",
+      "status": "open",
+      "category": "perf",
+      "notes": "Single-pass text shaping and monster color-code parsing (2f, +595/-81); MERGEABLE (Perf Wave 1)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 19,
+      "slug": "upstream-pr/hd-particle-frustum-cull-and-idle-casts",
+      "status": "open",
+      "category": "perf",
+      "notes": "Frustum cull, idle casts, SharedBytes sidecars (API-compatible with unmodified d2r-client), cost-balanced heavy-cast fanout (22f, +2061/-391); MERGEABLE (Perf Wave 2+3, 0f7d5e3)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 20,
+      "slug": "upstream-pr/hd-particle-batching-and-draw-dedup",
+      "status": "open",
+      "category": "perf",
+      "notes": "Billboard particle batching, draw deduplication, and fast batch hashing (5f, +1500/-410); MERGEABLE (Perf Wave 2+3, 08f1aac)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 21,
+      "slug": "upstream-pr/hd-decal-and-light-grid-churn",
+      "status": "open",
+      "category": "perf",
+      "notes": "Eliminate decal/light-grid upload churn and share lit particle light buffers (13f, +670/-120); MERGEABLE (Perf Wave 2+3, 8680cc3)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 22,
+      "slug": "upstream-pr/hd-static-model-bank-staging",
+      "status": "open",
+      "category": "perf",
+      "notes": "Deduplicate static model bank staging and skip static camp prop bound-keys (16f, +917/-169); MERGEABLE (Perf Wave 2+3, d712e0b)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 23,
+      "slug": "upstream-pr/hd-zero-alloc-anim-and-combat-skinning",
+      "status": "open",
+      "category": "perf",
+      "notes": "Zero-alloc clip sampling, parallel crossfade skinning, and cached shadow palettes (7f, +1175/-172); MERGEABLE (Perf Wave 3, 1123072)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 24,
+      "slug": "upstream-pr/hd-multi-segment-ribbon-batching",
+      "status": "open",
+      "category": "perf",
+      "notes": "Batch ribbon node segments into one strip draw (5f, +528/-58); MERGEABLE (Perf Wave 3, ee2b680)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 25,
+      "slug": "upstream-pr/audio-item-code-case-insensitive",
+      "status": "open",
+      "category": "audio",
+      "notes": "ASCII-lowercase item code sound lookup (2f, +20/-5; Sweep 2)."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": 26,
+      "slug": "upstream-pr/tolerate-unported-frontend-particles",
+      "status": "open",
+      "category": "rendering",
+      "notes": "Omit unported particle program instead of failing scene (3f, +145/-11; Sweep 2)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 1,
+      "slug": "fix/classic-starter-stat-lists",
+      "status": "merged",
+      "category": "gameplay",
+      "notes": "Give complete 1.14d starter items their base stat list (commit f3fd12e, merged 2026-12-16)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 2,
+      "slug": "feat/native-linux-world-build-and-loot-store",
+      "status": "merged",
+      "category": "platform",
+      "notes": "Native Linux world build and hardened fd-relative Unix loot::store (4 commits de2a128..90402a4, merged 2026-12-17)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 3,
+      "slug": "feat/linux-ids-script",
+      "status": "merged",
+      "category": "platform",
+      "notes": "Linux ids.sh script and Wine 9 ids.cmd fix (commit 753b21d, merged 2026-12-18)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 4,
+      "slug": "fix/linux-new-leased-dx12-guard",
+      "status": "open",
+      "category": "platform",
+      "notes": "Single #[cfg(windows)] guard on Gfx::new_leased (1 line); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 5,
+      "slug": "upstream-pr/reveal-timeout-input-ready",
+      "status": "open",
+      "category": "input",
+      "notes": "Release input-readiness gate on reveal::How::TimedOut (1f, +23/-3); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 6,
+      "slug": "upstream-pr/owned-item-update-not-shop",
+      "status": "open",
+      "category": "gameplay",
+      "notes": "Do not classify owned 0x9D with IN_STORE as shop stock (1f, +51/-1); MERGEABLE (narrowed/rebased 19c1999 after upstream 45add58)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 7,
+      "slug": "upstream-pr/skip-foreign-save-versions",
+      "status": "open",
+      "category": "saves",
+      "notes": "Skip foreign save versions and shared stashes in 3.4 create scan (1f, +118/-10); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 8,
+      "slug": "upstream-pr/empty-id-set-and-req-tables",
+      "status": "open",
+      "category": "data",
+      "notes": "Sequential record index fallback when *ID is blank (2f, +125/-17); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 9,
+      "slug": "upstream-pr/unique-hd-icon-fallback",
+      "status": "open",
+      "category": "ui",
+      "notes": "Fall back to base HD icon when unique/set art is absent (1f, +78/-4); MERGEABLE (CLEAN)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 10,
+      "slug": "upstream-pr/legacy-defer-swapchain-acquire",
+      "status": "open",
+      "category": "perf",
+      "notes": "Defer swapchain acquire in Legacy 2D world_frame (1f, +170/-15); MERGEABLE (Perf Wave 1)."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 11,
+      "slug": "upstream-pr/route-dev-chat-slash-commands",
+      "status": "open",
+      "category": "dev-tools",
+      "notes": "Route game-server debug slash commands over C2S 0x15 Say (1f, +80/-0); MERGEABLE."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": 12,
+      "slug": "upstream-pr/cache-window-visibility-state",
+      "status": "open",
+      "category": "perf",
+      "notes": "Cache winit visibility/geometry off render hot path to eliminate X11 stalls (6f, +676/-87); MERGEABLE (Perf Wave 3)."
+    }
+  ],
+  "fork_capabilities": [
+    {
+      "repo": "d2-proto",
+      "pr": null,
+      "slug": "data-profile-d2r34-extended",
+      "status": "fork_only",
+      "category": "data-profile",
+      "notes": "DataProfile (Legacy114d, D2r34Vanilla, D2r34Extended) in d2-tables/src/profile.rs and mod.toml data_profile; upstream has only boolean --d2r / DataKind."
+    },
+    {
+      "repo": "d2-server",
+      "pr": null,
+      "slug": "game-rules-and-runtime-profile",
+      "status": "fork_only",
+      "category": "gameplay",
+      "notes": "GameRules (Legacy114d, D2r34, Classic113cExtended), RuntimeProfile, extended save version 0x5844_0069, and d2r_extended_save_import."
+    },
+    {
+      "repo": "d2-proto",
+      "pr": null,
+      "slug": "asset-overlays-vfs",
+      "status": "fork_only",
+      "category": "data",
+      "notes": "[[asset_overlays]] loose VFS overlay roots sorted by (priority, mod_order, declaration_order) with fail-closed case-collision and symlink-escape guards."
+    },
+    {
+      "repo": "d2-proto",
+      "pr": null,
+      "slug": "wasm-100m-fuel-and-64mib",
+      "status": "fork_only",
+      "category": "wasm",
+      "notes": "Raised WasmLimits defaults (init_fuel = 100_000_000, fuel_per_call = 100_000_000, max_memory_bytes = 64 MiB) vs upstream (10M / 5M / 16 MiB)."
+    },
+    {
+      "repo": "d2-server",
+      "pr": null,
+      "slug": "seven-opt-in-server-builtins",
+      "status": "fork_only",
+      "category": "builtins",
+      "notes": "Seven double-opt-in server builtins (player-pages, stash-tabs, stash-send, belt-refill, vendor-refresh, combat-telemetry, dev-menu) plus matching d2r-client builtins, ModWorldBridge, and SessionPolicy fail-closed online auth."
+    },
+    {
+      "repo": "d2-gateway",
+      "pr": null,
+      "slug": "quic-multinode-realm-and-pg16",
+      "status": "fork_only",
+      "category": "realm",
+      "notes": "QUIC-only Realm Online transport (d2-transport, d2-link d2-node/1, 280B Ed25519 d2-tickets, 0xE4-0xE7 opcodes, d2-ping/1, d2-reach, PostgreSQL 16 authority, regions/Auto scheduling, global chat, dev-menu allowlist). Intentionally fork-only; community no-expiry admin.sock worktree is in-progress and unverified."
+    },
+    {
+      "repo": "d2r-mod-launcher",
+      "pr": null,
+      "slug": "d2r-mod-launcher-suite",
+      "status": "fork_only",
+      "category": "launcher",
+      "notes": "Five-crate Rust launcher (launcher-core, launcher-cli, launcher-gui, node-supervisor, brand) with manifest v3, decoupled SemVer, LAUNCHER_BRAND resolution, and optional Host Game Node tab."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": null,
+      "slug": "strict-vsync-present-mode-fifo",
+      "status": "fork_only",
+      "category": "display",
+      "notes": "Strict wgpu::PresentMode::Fifo replacing AutoVsync across all 7 VSync-on sites in d2r-client to eliminate Linux X11/RADV FifoRelaxed tearing."
+    },
+    {
+      "repo": "d2r-client",
+      "pr": null,
+      "slug": "quick-cast-belt-and-f1-f8-keybinds",
+      "status": "fork_only",
+      "category": "input",
+      "notes": "Quick Cast Action::BindHotkey modal exemption, C2S 0x51 clear-on-rebind, Controls belt_show + belt1-belt4 rows, F1-F8 skill defaults, and keys_seen live-reload fix."
+    },
+    {
+      "repo": "d2r-engine",
+      "pr": null,
+      "slug": "classic-widescreen-ui-and-entity-vfx",
+      "status": "fork_only",
+      "category": "rendering",
+      "notes": "Generic entity_vfx/cast presenter and UiMode::Classic 16:9 widescreen UI (coexisting with upstream LegacyUiCoordinator behind D2R_LEGACY_UI_COORDINATOR=1). Legacy attack animation missing-weapon check remains in-progress and unverified."
+    }
+  ]
+}

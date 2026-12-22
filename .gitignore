@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# Rust build artifacts
+target/
+**/target/
+*.rs.bk
+
+# Never commit game files, extracted caches, saves, dumps, captures, or screenshots
+d2r-data/
+game-data/
+casc-cache/
+build/
+out/
+**/out/
+saves/
+dumps/
+dump/
+screenshots/
+captures/
+runs/
+*.dmp
+*.mdmp
+*.d2s
+*.d2i
+*.d2x
+*.d2rl
+*.mpq
+*.casc
+*.bin
+*.sprite
+*.dc6
+*.dcc
+*.ds1
+*.dt1
+*.log
+*.trace
+
+# Local scanner and IDE/agent config
+private_terms.txt
+.mcp.json
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Local compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.wasm

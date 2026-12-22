@@ -1,0 +1,12 @@
+{
+  "name": "d2r-rust-local",
+  "description": "Local marketplace for the d2r-rust-toolkit checkout.",
+  "owner": { "name": "Nugwa628" },
+  "plugins": [
+    {
+      "name": "d2r-rust-toolkit",
+      "source": "./",
+      "description": "D2R Rust stack skills for Track A (development/ops) and Track B (D2RLoader mod porting); links to knowledge/, docs/, and templates/ resolve from any project."
+    }
+  ]
+}

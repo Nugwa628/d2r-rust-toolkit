@@ -1,0 +1,18 @@
+# False positives for tools/check_public.py generic checks (private-term hits cannot be allowed).
+# One entry per line:   <path glob>            allow every generic hit in matching files
+#                       <path glob> :: <regex> allow only hits whose text or line matches the regex
+# Paths are repo-relative with forward slashes. Keep this list short and explain each entry.
+
+# The scanner's own tests contain fake addresses, paths, and tokens on purpose.
+tests/test_check_public.py
+
+# RFC 5737 documentation-only IPv4 ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) in docs, templates, and tests.
+README.md :: \b(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+\b
+CONTRIBUTING.md :: \b(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+\b
+knowledge/** :: \b(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+\b
+docs/** :: \b(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+\b
+templates/** :: \b(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+\b
+tests/** :: \b(192\.0\.2|198\.51\.100|203\.0\.113)\.\d+\b
+
+# Semver archive names in release tests (e.g. X.Y.Z.7z or X.Y.Z.zip) can look like dotted quads.
+tests/test_release*.py :: \d+\.\d+\.\d+\.(7z|zip)
