@@ -1,0 +1,40 @@
+name: Feature request
+description: A new rustkit command, helper tool, skill, template, or knowledge page.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - Track A (developing, testing, or operating on the D2R Rust stack)
+        - Track B (porting a D2RLoader mod to the D2R Rust stack)
+        - Both tracks
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to do?
+      description: Describe the Rust-stack modding, operations, or porting task rather than only the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+      description: Manual commands, custom scripts, or workarounds the agent had to invent.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: Proposed CLI subcommand, skill workflow, template, or knowledge section.
+      render: text
+  - type: checkboxes
+    id: tier
+    attributes:
+      label: Provenance and license check
+      options:
+        - label: This keeps d2r-rust-toolkit MIT-licensed and stdlib-only (no AGPL code copied from 5andr0 or wasm-gate).
+        - label: I noted whether this targets 5andr0 [UPSTREAM], [FORK], or an open PR.

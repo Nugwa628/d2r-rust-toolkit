@@ -1,0 +1,35 @@
+# Tier 3 Builtin Feature Mod: belt-refill [FORK]
+# Automatically or via hotkey refills emptied belt slots from matching potions in the player's backpack.
+#
+# Requirements & Traps:
+# - Double opt-in required: BOTH `builtin_plugin = "belt-refill"` AND `[config.belt-refill] enabled = true`.
+# - Belt row counts come directly from server `armor.txt` / `belts.txt` (no hardcoded vanilla belt codes).
+# - Players are opted-out by default until the client sends OP_SET 1 (persisted in belt-refill-state.json).
+
+id = "example-mod-belt-refill"
+name = "Example Mod Belt Refill"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Refills emptied belt slots from inventory while skipping excluded consumable item codes."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "belt-refill"
+
+[[keybinds]]
+id = "refill-belt"
+label = "Refill Belt"
+
+[[keybinds]]
+id = "snapshot-belt-columns"
+label = "Snapshot Belt Columns"
+
+[config.belt-refill]
+enabled = true
+match_first_slot = true
+never_refill = ["isc", "tsc"]

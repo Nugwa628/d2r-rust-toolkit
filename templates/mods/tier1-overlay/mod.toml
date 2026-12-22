@@ -1,0 +1,32 @@
+# Tier 1 Full Asset Overlay + Profile Skeleton [FORK]
+# Mounts loose VFS files (Excel .txt, UI layouts, namespaced strings, HD/Legacy assets)
+# and selects DataProfile + GameRules plus an optional static reference panel.
+# Note: d2-server ignores client-only mods-state.json and relies on this file's enabled & load_order.
+
+id = "example-overhaul"
+name = "Example Overhaul"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 0
+enabled = true
+description = "Tier 1 [FORK] overlay overhaul using extended tables, classic 1.13c rules, and a reference panel."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+source_url = "https://github.com/example-org/example-overhaul"
+
+# [FORK] Decoupled data schema (legacy-114d | d2r34-vanilla | d2r34-extended) and combat rules (legacy-114d | d2r34 | classic-113c).
+data_profile = "d2r34-extended"
+game_rules = "classic-113c"
+
+[[asset_overlays]]
+dir = "data"
+virtual_prefix = "data"
+priority = 0
+
+[[reference_panels]]
+id = "mod-wiki"
+title = "Mod Reference"
+file = "data/reference/wiki.tsv"
+key = "J"

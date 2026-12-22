@@ -1,0 +1,28 @@
+# Tier 3 Compiled-In Builtin Plugin Skeleton [FORK]
+#
+# CRITICAL DOUBLE OPT-IN RULE (d2-server-data/src/builtins/mod.rs):
+# All 7 FORK server builtins (player-pages, stash-tabs, stash-send, belt-refill,
+# vendor-refresh, combat-telemetry, dev-menu) require BOTH:
+#   1. `builtin_plugin = "<name>"`
+#   2. `[config.<name>] enabled = true`
+# Without both, d2-server returns Ok(()) from on_enable and registers ZERO hooks!
+#
+# Note: d2-server ignores client-only mods-state.json; server activation comes strictly from mod.toml.
+
+id = "example-vendor-refresh"
+name = "Example Vendor Refresh"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Demonstrates Tier 3 double opt-in for a compiled-in server/client builtin plugin."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+
+builtin_plugin = "vendor-refresh"
+
+[config.vendor-refresh]
+enabled = true
+gold_cost = 0

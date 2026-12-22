@@ -1,0 +1,21 @@
+# Tier 2 Sandboxed WebAssembly Client Plugin Skeleton
+# Build: rustup target add wasm32-unknown-unknown && cargo build --release --target wasm32-unknown-unknown
+# Copy target/wasm32-unknown-unknown/release/example_wasm_mod.wasm beside this mod.toml.
+# Verify offline against real mod tables with wasm-gate before live testing (templates/wasm-mod-fuel-checklist.md).
+
+id = "example-wasm-mod"
+name = "Example Wasm HUD Mod"
+version = "0.1.0"
+side = "client"
+client_only = true
+required = false
+load_order = 10
+enabled = true
+description = "Clean-room MIT Tier 2 Wasm skeleton using d2r-mod-sdk."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+
+# [FORK] wasm_client_module loads on the client only; use `wasm_module` for [UPSTREAM] dual/single Wasm.
+wasm_client_module = "example_wasm_mod.wasm"
+# [FORK] Capabilities subset of: hud, panel, world_read, input, debug, telemetry.
+capabilities = ["hud", "world_read"]

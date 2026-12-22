@@ -1,0 +1,19 @@
+# Minimal Tier 1 [UPSTREAM] mod manifest used by the hosted-mod CI smoke fixture.
+
+id = "hosted-example-mod"
+name = "Hosted Example Mod"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 0
+enabled = true
+description = "Synthetic hosted-tier CI smoke fixture (no game data)."
+
+[[data_patches.tables]]
+table = "weapons"
+key_column = "code"
+row_key = "hax"
+column = "maxdam"
+op = "set"
+value = "9"

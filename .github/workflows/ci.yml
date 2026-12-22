@@ -1,0 +1,30 @@
+# CI: stdlib unit tests, context budgets/benchmarks, layout ratchet, upstream status, and public-release scan.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover tests
+      - name: Validate upstream-vs-fork status catalog
+        run: python tools/check_upstream_status.py
+      - name: Context budgets, static benchmark, and layout ratchet
+        run: |
+          python -m pip install -q tiktoken==0.12.0
+          python -m tools.context_budget
+          python -m tools.context_benchmark
+          python -m tools.layout_ratchet
+      - name: Public-release scan (emails, IPs, user paths, keys, PNG metadata)
+        run: python tools/check_public.py --history

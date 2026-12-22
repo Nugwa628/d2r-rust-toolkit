@@ -1,0 +1,38 @@
+# Tier 3 Builtin Feature Mod: player-pages [FORK]
+# Adds extra personal inventory pages (e.g. a 16x16 Charm Inventory backing page).
+#
+# Requirements & Traps:
+# - Double opt-in required: BOTH `builtin_plugin = "player-pages"` AND `[config.player-pages] enabled = true`.
+# - Server accepts EXTRA_PAGE_IDS = 5..=6, dimensions 1..=16 x 1..=16, up to 16 non-overlapping `charm_rects`.
+# - Save numbering note: engine page_id 6 persists as StoredPos::page = 7 in d2r34-extended saves (0x5844_0069).
+# - Requires `data_profile = "d2r34-extended"` on your base mod for extended save persistence.
+
+id = "example-mod-player-pages"
+name = "Example Mod Player Pages"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Enables an extra personal inventory page with a dedicated charm region."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "player-pages"
+
+[[keybinds]]
+id = "open-charm-tab"
+label = "Open Charm Inventory"
+default = "I"
+
+[config.player-pages]
+enabled = true
+
+[[config.player-pages.pages]]
+page_id = 6
+cols = 16
+rows = 16
+name = "Charms"
+charm_rects = [[0, 0, 10, 6]]

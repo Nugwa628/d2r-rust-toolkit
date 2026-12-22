@@ -1,0 +1,3 @@
+# Pin downstream mod repositories to a full 40-character d2r-rust-toolkit commit SHA.
+# In this repo's hosted-example.yml smoke check, `toolkit-ref: ${{ github.sha }}` overrides this placeholder.
+0000000000000000000000000000000000000000

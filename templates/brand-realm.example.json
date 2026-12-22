@@ -1,0 +1,52 @@
+{
+  "_notes": [
+    "Annotated production brand template for d2r-mod-launcher [FORK].",
+    "CRITICAL: Pass LAUNCHER_BRAND=/path/to/brand-prod.json when building launcher-gui and node-host.",
+    "Building without a 'realm' block silently produces an offline-only launcher binary!",
+    "Remove '_notes' before embedding if your brand loader enforces strict keys."
+  ],
+  "product": "example-mod",
+  "displayName": "Example Mod",
+  "tagline": "Example Mod on the 5andr0 D2R Rust Stack",
+  "siteBaseUrl": "https://cdn.example.com/example-mod",
+  "defaultChannel": "stable",
+  "channels": [
+    "stable",
+    "test"
+  ],
+  "sourceUrl": "https://github.com/example-org/example-mod",
+  "realm": {
+    "name": "Example Mod Online",
+    "host": "realm.example.com",
+    "port": 6112,
+    "rustGateway": true,
+    "d2r": true,
+    "sharedStash": true,
+    "quicOnly": true,
+    "caCert": "realm/realm-ca.pem",
+    "spkiPins": [
+      "<replace-with-64-hex-leaf-spki-sha256-pin>"
+    ],
+    "defaultMode": "online"
+  },
+  "allowedDlls": [
+    {
+      "path": "client/dxcompiler.dll",
+      "sha256": "<replace-with-64-hex-pinned-dxcompiler-dll-sha256>"
+    }
+  ],
+  "playerData": [
+    "client/d2r-saves/",
+    "client/1.14d-saves/",
+    "client/mods/mods-state.json",
+    "client/settings1300.json"
+  ],
+  "requiredMods": [
+    "example-mod",
+    "example-mod-player-pages",
+    "example-mod-stash-send",
+    "example-mod-belt-refill",
+    "example-mod-vendor-refresh",
+    "example-mod-combat-telemetry"
+  ]
+}

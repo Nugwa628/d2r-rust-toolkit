@@ -1,0 +1,26 @@
+# Tier 3 Builtin Feature Mod: combat-telemetry [FORK]
+# Streams buff diffs/timers, hit damage batches, and hovered monster resists over 0xEC to client Wasm subscribers
+# (`mod:combat-telemetry.{buff_diff,buff_timers,damage,monster_info}`).
+#
+# SessionPolicy Enforcement (server-side fail-closed):
+# - SinglePlayer: watches self + party, all damage hits, allows monster hover resist queries.
+# - LanHost: watches self + party, filters hits to watch_set, allows monster hover resist queries.
+# - ServerManaged (online realms): watches SELF ONLY and denies all monster hover resist queries.
+
+id = "example-mod-combat-telemetry"
+name = "Example Mod Combat Telemetry"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Authoritative combat telemetry stream bridged to client Wasm HUD mods."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "combat-telemetry"
+
+[config.combat-telemetry]
+enabled = true

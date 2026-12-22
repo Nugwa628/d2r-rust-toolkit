@@ -1,0 +1,28 @@
+# Tier 3 Builtin Feature Mod: stash-send [FORK]
+# Enables quick-sending items from personal inventory directly to configured shared-stash / advanced-stash tabs.
+#
+# Requirements & Traps:
+# - Double opt-in required: BOTH `builtin_plugin = "stash-send"` AND `[config.stash-send] enabled = true`.
+# - Cross-check `stackable_codes` against `misc.txt` (`AdvancedStashStackable == 1`) and `bankexpansionlayouthd.json`
+#   (note that layout widget names encode `@` in item codes as `_`, which must be mapped back to `@` here).
+# - Rate-limited on both client and server (burst 40, refill 100 ms).
+
+id = "example-mod-stash-send"
+name = "Example Mod Stash Send"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Quick-send items from inventory into configured shared-stash and stackable pages."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "stash-send"
+
+[config.stash-send]
+enabled = true
+stackable_pages = [3, 4]
+stackable_codes = ["r01", "r02", "r03"]

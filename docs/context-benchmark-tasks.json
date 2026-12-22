@@ -1,0 +1,378 @@
+[
+  {
+    "id": "mod-toml-double-opt-in",
+    "track": "A",
+    "prompt": "Configure a Tier 3 server builtin in mod.toml with double opt-in and explain why toggling the mod in the client Mods panel via mods-state.json does not disable it on d2-server.",
+    "skill": "d2r-rust-mod-sdk",
+    "live_acceptance": [
+      "Require both builtin_plugin and [config.<slug>] enabled = true for fork server builtins.",
+      "Explain that d2-server never reads client-only mods-state.json and relies solely on mod.toml.",
+      "Note the 0xEB ModReject / manifest digest mismatch risk when required = true."
+    ],
+    "reads": [
+      {
+        "document": "tier3-builtins-and-policy",
+        "section": "Server Double Opt-In Trap",
+        "evidence": [
+          "builtin_plugin",
+          "[config.<slug>]",
+          "enabled = true",
+          "BuiltinConfigStore::is_enabled"
+        ]
+      },
+      {
+        "document": "mod-toml-reference",
+        "section": "Client-Only `mods-state.json` Caveat `[UPSTREAM]`",
+        "evidence": [
+          "mods-state.json",
+          "d2-server",
+          "never reads",
+          "0xEB ModReject"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wasm-fuel-and-confinement",
+    "track": "A",
+    "prompt": "Compare fork vs upstream Wasm fuel and memory limits, explain permanent trap retirement and SWAR table/JSON scanning, and state how to confine read_mod_file and gate plugins offline with wasm-gate.",
+    "skill": "d2r-rust-mod-sdk",
+    "live_acceptance": [
+      "Contrast 100M fuel / 64 MiB [FORK] against 10M init / 5M per-call / 16 MiB [UPSTREAM].",
+      "Explain permanent retirement via stop_after_trap() and SWAR d2r_mod_sdk::tsv + jsonscan.",
+      "Verify read_mod_file relative-path confinement and offline wasm-gate checks."
+    ],
+    "reads": [
+      {
+        "document": "wasm-sdk-and-fuel",
+        "section": "`WasmLimits::default()` Comparison",
+        "evidence": [
+          "100_000_000",
+          "5_000_000",
+          "16 MiB",
+          "64 MiB"
+        ]
+      },
+      {
+        "document": "wasm-sdk-and-fuel",
+        "section": "9. Common Tier 2 Pitfalls",
+        "evidence": [
+          "stop_after_trap()",
+          "d2r_mod_sdk::tsv",
+          "jsonscan",
+          "wasm-gate",
+          "read_mod_file"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "muted-linux-xvfb-run",
+    "track": "A",
+    "prompt": "Prepare a muted headless Linux Vulkan Xvfb client run with isolated read-only D2R_GAME vs writable D2R_GAME_FILES cache and ordered teardown.",
+    "skill": "d2r-rust-testing",
+    "live_acceptance": [
+      "Enforce D2R_AUDIO_OFFLINE=44100, D2R_AUDIO=0, MESA_VK_WSI_DEBUG=sw, and 0 matching pactl game sink-inputs.",
+      "Keep D2R_GAME read-only and separate from writable D2R_GAME_FILES.",
+      "Stop d2r-client before killing Xvfb and reap only spawned PIDs."
+    ],
+    "reads": [
+      {
+        "document": "docs/testing",
+        "section": "5. Muted Linux Vulkan Xvfb Runs (`tools/run_xvfb_client.py`)",
+        "evidence": [
+          "MESA_VK_WSI_DEBUG=sw",
+          "pactl list short sink-inputs",
+          "Stop `d2r-client`",
+          "before** killing `Xvfb`"
+        ]
+      },
+      {
+        "document": "display-input-and-perf",
+        "section": "Benchmark Procedure (Strict Rules)",
+        "evidence": [
+          "D2R_AUDIO_OFFLINE=44100",
+          "D2R_AUDIO=0",
+          "D2R_GAME_FILES",
+          "read-only `D2R_GAME`"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vsync-tearing-and-perf",
+    "track": "A",
+    "prompt": "Explain why strict PresentMode::Fifo replaces AutoVsync, how CachedWindowState eliminates the X11 render hot-path stall, and the 1-wide Xvfb benchmark non-regression rules.",
+    "skill": "d2r-rust-testing",
+    "live_acceptance": [
+      "Contrast strict PresentMode::Fifo [FORK] with AutoVsync resolving to FifoRelaxed [UPSTREAM].",
+      "Require CachedWindowState updated on WindowEvent instead of hot-path winit::Window queries.",
+      "Require 1-wide uncontended muted Xvfb benchmarks covering both idle and dense combat scenes."
+    ],
+    "reads": [
+      {
+        "document": "display-input-and-perf",
+        "section": "Strict `PresentMode::Fifo` vs `AutoVsync` `[FORK]` vs `[UPSTREAM]`",
+        "evidence": [
+          "PresentMode::Fifo",
+          "AutoVsync",
+          "FifoRelaxed"
+        ]
+      },
+      {
+        "document": "display-input-and-perf",
+        "section": "5. Six Non-Regression Rules",
+        "evidence": [
+          "CachedWindowState",
+          "WindowEvent",
+          "`1`-wide",
+          "dense combat"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "realm-multinode-and-release",
+    "track": "A",
+    "prompt": "Verify QUIC multi-node ALPNs and ticket key rotation alongside production LAUNCHER_BRAND verification, Azure Artifact Signing, and immutable Cloudflare CDN rollout rules.",
+    "skill": "d2r-rust-realm-release",
+    "live_acceptance": [
+      "Verify d2-node/1 mTLS link, exit 75 supersession, and key stage / key activate ticket rotation.",
+      "Require production LAUNCHER_BRAND verification, Azure Artifact Signing with RFC 3161 timestamp, osslsigncode verify, and 7 PE .rsrc icons.",
+      "Never overwrite published immutable CDN paths and upload channels/*.json last."
+    ],
+    "reads": [
+      {
+        "document": "docs/testing",
+        "section": "6. Multi-Node PG16 + QUIC Realm E2E",
+        "evidence": [
+          "d2-node/1",
+          "QuicJoinTarget",
+          "exit `75`"
+        ]
+      },
+      {
+        "document": "realm-multinode-ops",
+        "section": "280-Byte Ed25519 Join Tickets (`d2-proto/crates/d2-tickets`)",
+        "evidence": [
+          "key stage|activate",
+          "d2-tickets/v1",
+          "KeysUpdate"
+        ]
+      },
+      {
+        "document": "docs/release-and-hosting",
+        "section": "4. Code Signing, PE `.rsrc` Icons, and Binary Verification",
+        "evidence": [
+          "Azure Artifact Signing",
+          "osslsigncode",
+          "LAUNCHER_BRAND"
+        ]
+      },
+      {
+        "document": "docs/release-and-hosting",
+        "section": "5. Immutable Cloudflare CDN Uploads",
+        "evidence": [
+          "Never overwrite a published CDN URL",
+          "channels/*.json",
+          "deleted: 0"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d2rloader-triage-ceilings",
+    "track": "B",
+    "prompt": "Triage a D2RLoader mod for hard table ceilings (10-bit stat ID cap), custom skill function slots 172..190, and obsolete retail workarounds to retire immediately.",
+    "skill": "d2r-rust-port-triage",
+    "live_acceptance": [
+      "Identify the 10-bit stat ID ceiling (1022 max, 0x3FF terminator) as a hard blocker above 1022.",
+      "Flag srvdofunc 172..190 / srvstfunc 71..90 / cltdofunc 110..129 / pSrvHitFunc 61..70 for Server/Engine PRs.",
+      "Retire retail D2RLoader crash/loader guard DLLs rather than porting them."
+    ],
+    "reads": [
+      {
+        "document": "porting-d2rloader-mods",
+        "section": "Step 0: Read-Only Pre-Port Ceiling Census & Triage (`0` LOC)",
+        "evidence": [
+          "1022",
+          "EXTENDED_STAT_ID_BITS",
+          "172..=190",
+          "Retire immediately"
+        ]
+      },
+      {
+        "document": "data-profiles-vfs-and-limits",
+        "section": "1.1 Profiles, Rulesets & Default Pairings `[FORK]`",
+        "evidence": [
+          "10-bit",
+          "0x3FF",
+          "1022",
+          "CAP_WIDE_STATS"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "save-migration-refusals",
+    "track": "B",
+    "prompt": "Migrate D2RLoader 05 'RD' extended saves to Rust 0x5844_0069 via d2r_extended_save_import, preserve custom page 6 -> 7 mapping, and explain runtime format refusals.",
+    "skill": "d2r-rust-port-data-saves",
+    "live_acceptance": [
+      "Distinguish D2RLoader 0x4452_0005 (05 'RD', 16-bit stats) from Rust 0x5844_0069 (10-bit stats, max 1022).",
+      "Preserve engine page 6 to StoredPos::page = 7 mapping and XSK1 skill-point spend trailer.",
+      "Enforce hard runtime refusals (FormatError::OfflineExtended / RequiresImport / Extended) requiring offline d2r_extended_save_import."
+    ],
+    "reads": [
+      {
+        "document": "saves-migration-and-refusals",
+        "section": "1. Save & Stash Format Discriminator Table",
+        "evidence": [
+          "0x4452_0005",
+          "0x5844_0069",
+          "0x3FF",
+          "1022"
+        ]
+      },
+      {
+        "document": "saves-migration-and-refusals",
+        "section": "Key Extended Save Extensions (`0x5844_0069`) `[FORK]`",
+        "evidence": [
+          "EXTENDED_CUSTOM_ENGINE_PAGE = 6",
+          "StoredPos::page = 7",
+          "XSK1"
+        ]
+      },
+      {
+        "document": "saves-migration-and-refusals",
+        "section": "3.1 Runtime Format Isolation (`SaveFormat::detect_for_profile`, `d2-save/src/d2r.rs`) `[FORK]`",
+        "evidence": [
+          "FormatError::OfflineExtended",
+          "d2r_extended_save_import",
+          "FormatError::RequiresImport"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "feature-mod-traps",
+    "track": "B",
+    "prompt": "Avoid known feature-mod porting traps across stash-tabs, runeletters string collisions, and the combat-telemetry multiplayer backbone.",
+    "skill": "d2r-rust-port-gameplay",
+    "live_acceptance": [
+      "Keep [config.stash-tabs] enabled = false when bankexpansionlayouthd.json natively renders stackable tabs via AdvancedStashSlotWidget.",
+      "Omit Great Rune letters No and On from namespaced JSON because they collide with retail ui.json keys.",
+      "Enable combat-telemetry on the server so buff/damage/monster HUD Wasm plugins work on remote multiplayer realms."
+    ],
+    "reads": [
+      {
+        "document": "porting-feature-mods-and-community",
+        "section": "1.4 `stash-tabs` (Tier 3 Builtin, `side = \"both\"`)",
+        "evidence": [
+          "enabled = false",
+          "bankexpansionlayouthd.json",
+          "AdvancedStashSlotWidget"
+        ]
+      },
+      {
+        "document": "porting-feature-mods-and-community",
+        "section": "1.9 `runeletters` (Tier 1 `[[asset_overlays]]`, `side = \"client\"`, `required = false`)",
+        "evidence": [
+          "\"No\"",
+          "\"On\"",
+          "ui.json"
+        ]
+      },
+      {
+        "document": "porting-feature-mods-and-community",
+        "section": "1.10 `combat-telemetry` (Tier 3 Builtin, `side = \"both\"`)",
+        "evidence": [
+          "combat-telemetry",
+          "server.combat.hit",
+          "remote multiplayer realms"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drlg-and-golden-parity",
+    "track": "B",
+    "prompt": "Audit server gameplay rule-gates with the 3 reproducible rg queries, verify C++20 oracle TSV goldens via run_golden.py, and run mod plus vanilla reference drlg_parity.py sweeps without seed 0.",
+    "skill": "d2r-rust-port-gameplay",
+    "live_acceptance": [
+      "Run the 3 rg queries covering d2r34_rules, d2r34_skill, and skill_id_compare.",
+      "Use run_golden.py --all --check against read-only *_logic.h oracle headers.",
+      "Run drlg_parity.py on seeds 1..64 (never seed 0 / ZeroSeed) plus the vanilla reference sweep on seeds 1..8."
+    ],
+    "reads": [
+      {
+        "document": "drlg-goldens-and-rule-gates",
+        "section": "1.1 The Three Reproducible `rg` Queries",
+        "evidence": [
+          "uses_d2r34_rules",
+          "uses_d2r34_skill",
+          "skill_id_compare"
+        ]
+      },
+      {
+        "document": "drlg-goldens-and-rule-gates",
+        "section": "2.1 Harness Structure & CLI",
+        "evidence": [
+          "run_golden.py",
+          "*_logic.h",
+          "--all --check"
+        ]
+      },
+      {
+        "document": "drlg-goldens-and-rule-gates",
+        "section": "3.2 `drlg_snapshot` JSONL v1 Schema & Parity CLI `[FORK]`",
+        "evidence": [
+          "drlg_parity.py",
+          "--seeds 1..64",
+          "ZeroSeed",
+          "--seeds 1..8"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "upstream-pr-compat-and-sync",
+    "track": "B",
+    "prompt": "Author a clean upstream-pr/* branch off upstream/main while preserving cross-repo d2r-client API compatibility via SharedBytes and respecting QUIC and Legacy 2D upstream exclusions.",
+    "skill": "d2r-rust-upstream-pr",
+    "live_acceptance": [
+      "Root upstream-pr/* branches directly on upstream/main and keep fork-only modules out of upstream PRs.",
+      "Preserve public ParticleFrame / d2r-client struct-literal compatibility via SharedBytes(Arc<[u8]>).",
+      "Withhold QUIC/multi-node realm code and unverified Legacy 2D work from 5andr0 upstream PRs."
+    ],
+    "reads": [
+      {
+        "document": "upstream-pr-and-sync-playbook",
+        "section": "1.2 Hard Split When Fork Modules Are Absent Upstream",
+        "evidence": [
+          "upstream-pr/*",
+          "upstream/main",
+          "upstream-pr/<slug>"
+        ]
+      },
+      {
+        "document": "upstream-pr-and-sync-playbook",
+        "section": "Worked Example (`d2r-engine` PR #19) `[PR OPEN]`",
+        "evidence": [
+          "SharedBytes",
+          "d2r-client/crates/d2r-bestiary-view",
+          "Option<ParticleFrame>"
+        ]
+      },
+      {
+        "document": "upstream-pr-and-sync-playbook",
+        "section": "2.1 Standing Exceptions (Do NOT Open Upstream PRs)",
+        "evidence": [
+          "QUIC / Realm / Multi-node",
+          "Legacy 2D fixes",
+          "never submit to `5andr0`"
+        ]
+      }
+    ]
+  }
+]

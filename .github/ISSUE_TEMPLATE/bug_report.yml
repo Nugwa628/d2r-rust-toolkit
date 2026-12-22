@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in the toolkit, a skill, the knowledge base, or a helper script doesn't work.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please **do not attach game files, saves, screenshots of the game, or private hostnames/tokens**, and scrub your local username from paths and logs.
+  - type: dropdown
+    id: track
+    attributes:
+      label: Track
+      options:
+        - Track A (developing, testing, or operating on the D2R Rust stack)
+        - Track B (porting a D2RLoader mod to the D2R Rust stack)
+        - Shared (CLI, skills, CI, privacy hooks, or docs)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - rustkit CLI (knowledge / lane / tsv / validate / check_manifest / triage / export)
+        - Skills or AGENTS.md (the agent did the wrong thing)
+        - Knowledge base (a fact is wrong, missing, or mis-tagged UPSTREAM/FORK)
+        - Upstream status tracker (status/upstream-vs-fork.json)
+        - Helper tools (doctor, check_public, context_budget, Xvfb, DRLG/golden/SpA1)
+        - Templates or release scripts
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      placeholder: "python3 -m rustkit validate fails on ..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, flags, mod.toml snippet, or prompt given to the agent.
+      render: text
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output and logs
+      description: Command output, test failure, or scrubbed stack trace. Remove local usernames and hostnames.
+      render: text
+  - type: input
+    id: stack_target
+    attributes:
+      label: Rust stack target (upstream vs fork)
+      placeholder: "5andr0 upstream/main @ <sha>, or fork branch @ <sha>"
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Toolkit commit
+      description: Output of `git rev-parse --short HEAD`.
+  - type: input
+    id: env
+    attributes:
+      label: OS, Python, and Rust toolchain
+      placeholder: "Linux (Ubuntu 24.04), Python 3.12, rustc 1.99.1 / stable"

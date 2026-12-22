@@ -1,0 +1,49 @@
+name: Porting help (Track B)
+description: Questions or problems porting an existing D2RLoader mod to the 5andr0 D2R Rust stack.
+title: "[port] "
+labels: ["porting"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read [knowledge/porting-d2rloader-mods.md](https://github.com/Nugwa628/d2r-rust-toolkit/blob/main/knowledge/porting-d2rloader-mods.md) and [knowledge/d2rloader-to-rust-mapping.md](https://github.com/Nugwa628/d2r-rust-toolkit/blob/main/knowledge/d2rloader-to-rust-mapping.md) first.
+        **Do not upload mod files, game files, saves, or third-party plugin code.** Use synthetic minimal examples where possible.
+  - type: dropdown
+    id: base_stack
+    attributes:
+      label: Target Rust stack base
+      options:
+        - 5andr0 upstream/main
+        - Fork branch with DataProfile / GameRules / asset_overlays / extended saves
+        - Not sure yet
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where are you stuck?
+      options:
+        - Inventory & triage (classifying plugins, hooks, tables, and licenses)
+        - Data profiles, VFS overlays, TSV tables, or string namespaces
+        - Saves migration (v96 / v105 / D2RLoader extended saves)
+        - Gameplay parity (skills, stats, formulas, cube ops, DRLG goldens)
+        - Tier 2 Wasm plugin or fuel/trap limits (d2r-mod-sdk / wasm-gate)
+        - Tier 3 builtin plugin or SessionPolicy / dev-menu gating
+        - HD/Legacy rendering, SpA1 sprites, audio, or UI layouts
+        - Upstream PR extraction or syncing upstream/main
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens?
+      description: What the source D2RLoader mod does, what you mapped it to on the Rust stack, and what actually happens.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal repro, validation output, or logs
+      description: Synthetic table rows, rustkit validate / check_manifest output, or scrubbed server/client logs.
+      render: text

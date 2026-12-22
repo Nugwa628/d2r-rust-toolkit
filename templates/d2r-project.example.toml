@@ -1,0 +1,44 @@
+# .d2r-project.toml: per-repo settings at your mod or port repository root.
+# Copy to `<mod-repo>/.d2r-project.toml` and customize. Every key is optional unless marked required.
+
+[project]
+repo = "owner/mod-repo"               # required: GitHub "owner/name"; verified before creating issues
+default_branch = "main"               # development branch agents branch from (default: "main")
+track = "track-a"                     # "track-a" (native Rust mod), "track-b" (D2RLoader port), or "both"
+glossary = "GLOSSARY.md"              # domain vocabulary file ("" if none)
+adr_dir = "docs/adr"                  # architecture decision records directory ("" if none)
+
+[stack]
+# Target 5andr0 Rust-stack provenance and mod defaults
+provenance = "fork"                   # "upstream" (5andr0 upstream/main) or "fork" (extended fork branch)
+data_profile = "d2r34-vanilla"        # "legacy-114d", "d2r34-vanilla", or "d2r34-extended" [FORK]
+game_rules = "d2r34"                  # "legacy-114d", "d2r34", or "classic-113c" [FORK]
+rust_toolchain = "1.99.1"             # matches rust-toolchain.toml in 5andr0 stack repos
+
+[issues]
+prs_are_triage_surface = false        # true: run external PRs through triage labels like issues
+extra_labels = ["bug", "enhancement", "upstream-pr", "fork-only"]
+wayfinder = false                     # true: use a milestone map issue with typed sub-issues
+
+[branches]
+# Branch prefixes used by d2r-rust-conventions; `keep` branches are never merged or deleted.
+ticket = "ticket/"
+upstream_pr = "upstream-pr/"
+research = "research/"
+refactor = "refactor/"
+backup = "backup/"
+keep = ["research/*", "handoff/*", "backup/*", "legacy-d2rloader"]
+
+[gate]
+# Offline parity or manifest gate (omit this section if unused).
+check_name = "mod-gate"               # required CI status check name
+command = "python3 -m rustkit check-manifest mod.toml"
+inputs = ["docs/deviations.md", "mod.toml"]
+drop_ok_label = "gate-drop-ok"        # owner-only label approving an intentional parity drop
+
+[testing]
+# Local verification paths (never commit machine-specific private paths or game files).
+shared_cargo_target_dir = ""          # optional shared CARGO_TARGET_DIR to prevent worktree disk bloat
+xvfb_display = ":96"                  # private Xvfb display for muted live Linux Vulkan checks
+xvfb_geometry = "1600x900x24"         # strict 16:9 geometry required by d2r-map
+generated = ["dist/", "target/"]      # generated directories; never hand-edited

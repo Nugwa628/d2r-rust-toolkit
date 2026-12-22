@@ -1,0 +1,41 @@
+# Tier 3 Builtin Feature Mod: dev-menu [FORK]
+# Provides the 5-tab Dev Menu panel (Items, Travel, Character, Unlocks, Quests) over 0xEC (10-frame cooldown,
+# `[dev-menu:audit]` server logs) and gates host-only debug slash commands (`/god`, `/gold`, `/heal`, `/level`,
+# `/respec`, `/killall`) in single-player / LAN host sessions.
+#
+# Authorization (server-side fail-closed):
+# - SinglePlayer / LanHost: host seat ONLY (LAN guests are refused with STATUS_NOT_HOST).
+# - ServerManaged (Phase 1 --store): refused unless account is in --dev-menu-accounts / D2_SERVER_DEV_MENU_ACCOUNTS.
+# - ServerManaged (Phase 2 --link-bundle): refused unless Ed25519 JoinTicket carries FLAG_DEV_MENU (0x08).
+# - Manifest parity trap: if shipped in a release, keep this mod present identically on d2-gateway & d2-server
+#   --mods-dir so the canonical manifest digest matches (or omit it on BOTH sides).
+
+id = "example-mod-dev-menu"
+name = "Example Mod Dev Menu"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 30
+enabled = true
+description = "Authoritative single-player / allowlisted-realm developer testing menu."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "dev-menu"
+
+[[keybinds]]
+id = "dev-menu"
+label = "Toggle Dev Menu"
+default = "Ctrl+F12"
+secondary_default = "F12"
+
+[config.dev-menu]
+enabled = true
+catalog = "data/devmenu/catalog.tsv"
+max_level = 99
+
+[[config.dev-menu.uber_levels]]
+name = "Tristram"
+level = 38

@@ -1,0 +1,39 @@
+# Tier 3 Builtin Feature Mod: stash-tabs [FORK]
+# Adds extra named, non-stackable shared-stash grid tabs (<= 16x16, tab names <= 32 B, allow lists <= 60 B).
+#
+# CRITICAL WARNING — `enabled = false` WHEN USING `bankexpansionlayouthd.json`:
+# If your mod's `data/global/ui/layouts/bankexpansionlayouthd.json` already defines custom stackable
+# `AdvancedStashSlotWidget` tabs backed by `stash.materials`, KEEP `[config.stash-tabs] enabled = false`!
+# Enabling `stash-tabs` alongside native `bankexpansionlayouthd.json` tabs duplicates them as generic grid tabs.
+# Set `enabled = true` ONLY if your mod does NOT author those tabs natively in `bankexpansionlayouthd.json`.
+
+id = "example-mod-stash-tabs"
+name = "Example Mod Stash Tabs"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Optional custom shared-stash grid tabs (leave disabled when bankexpansionlayouthd.json handles stackables)."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "stash-tabs"
+
+[config.stash-tabs]
+# Leave false when bankexpansionlayouthd.json handles custom stackable tabs natively; set true for generic grid tabs.
+enabled = false
+
+[[config.stash-tabs.tabs]]
+name = "Materials"
+cols = 10
+rows = 10
+allow = "rune,gem"
+
+[[config.stash-tabs.tabs]]
+name = "Charms"
+cols = 10
+rows = 10
+allow = "scha,mcha,lcha"

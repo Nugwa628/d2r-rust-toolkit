@@ -1,0 +1,25 @@
+# Tier 3 Builtin Feature Mod: vendor-refresh [FORK]
+# Lets players reroll an open NPC vendor's stock over 0xEC (50-frame server cooldown, emits mod:vendor-refresh.rerolled).
+#
+# Requirements:
+# - Double opt-in required: BOTH `builtin_plugin = "vendor-refresh"` AND `[config.vendor-refresh] enabled = true`.
+# - `gold_cost = 0` makes vendor stock refreshes free; set a positive integer to charge gold.
+
+id = "example-mod-vendor-refresh"
+name = "Example Mod Vendor Refresh"
+version = "0.1.0"
+min_version = "0.1.0"
+required = true
+side = "both"
+load_order = 20
+enabled = true
+description = "Adds an authoritative vendor stock reroll button and 0xEC channel."
+license = "MIT"
+authors = ["Example Mod Contributors"]
+dependencies = ["example-mod"]
+
+builtin_plugin = "vendor-refresh"
+
+[config.vendor-refresh]
+enabled = true
+gold_cost = 0

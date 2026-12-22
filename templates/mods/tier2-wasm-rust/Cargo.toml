@@ -1,0 +1,22 @@
+[package]
+name = "example-wasm-mod"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "example_wasm_mod"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Point at the MIT-licensed Rust SDK in your local d2r-client checkout.
+d2r-mod-sdk = { path = "../../d2r-client/mods/sdk/rust" }
+
+[profile.release]
+# Compact Wasm output keeps fuel and memory usage well inside wasmi budgets.
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

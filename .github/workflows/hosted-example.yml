@@ -1,0 +1,22 @@
+name: hosted-example
+
+# Smoke-tests the reusable hosted-mod.yml workflow on examples/hosted-mod pinned to the commit under test.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-example-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hosted:
+    uses: ./.github/workflows/hosted-mod.yml
+    with:
+      toolkit-ref: ${{ github.sha }}
+      toolkit-repository: ${{ github.repository }}
+      test-dir: examples/hosted-mod/tests
+      manifest-path: examples/hosted-mod/mod.toml

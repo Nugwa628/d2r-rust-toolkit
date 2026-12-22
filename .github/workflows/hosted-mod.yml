@@ -1,0 +1,174 @@
+name: hosted-mod
+
+# Reusable hosted CI tier for downstream Track A/B Rust-stack mod repositories.
+# Runs on clean GitHub-hosted runners with zero game files, zero secrets, and read-only repo access:
+#   1. hosted-pin    — resolves & validates the 40-char toolkit commit SHA from inputs or toolkit.version.
+#   2. hosted-python — runs Python unittest on synthetic fixtures + `rustkit check-manifest` (Ubuntu & Windows).
+#   3. hosted-cargo  — optional game-free `cargo test` and `cargo clippy` when `cargo-manifest-path` is set.
+#
+# This workflow NEVER proves game-data parity or visual rendering correctness. Every job is named `hosted-*`
+# and records that limitation in the job summary.
+on:
+  workflow_call:
+    inputs:
+      toolkit-ref:
+        description: Toolkit commit (full 40-char SHA); empty reads first non-comment line of toolkit.version
+        type: string
+        default: ''
+      toolkit-repository:
+        description: Public trusted toolkit repository checked out at toolkit-ref
+        type: string
+        default: Nugwa628/d2r-rust-toolkit
+      python-version:
+        description: Python version for unittest and rustkit CLI checks
+        type: string
+        default: '3.12'
+      test-dir:
+        description: Directory searched by `python -m unittest discover`
+        type: string
+        default: tests
+      manifest-path:
+        description: Relative path to mod.toml checked by `rustkit check-manifest` (empty skips manifest check)
+        type: string
+        default: mod.toml
+      strict-manifest:
+        description: Treat manifest warnings as errors (`rustkit check-manifest --strict`)
+        type: boolean
+        default: false
+      requirements:
+        description: Optional space-separated extra pip packages (pinned versions)
+        type: string
+        default: ''
+      cargo-manifest-path:
+        description: Optional Cargo.toml path to run game-free `cargo test` and `cargo clippy` (empty skips job)
+        type: string
+        default: ''
+      cargo-features:
+        description: Optional comma-separated Cargo features passed via `--features`
+        type: string
+        default: ''
+      rust-toolchain:
+        description: Rust toolchain for hosted-cargo (e.g. stable or 1.99.1)
+        type: string
+        default: stable
+
+permissions:
+  contents: read
+
+jobs:
+  hosted-pin:
+    name: hosted-pin (no game data)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ref: ${{ steps.pin.outputs.ref }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Resolve toolkit pin
+        id: pin
+        shell: bash
+        env:
+          REF: ${{ inputs.toolkit-ref }}
+        run: |
+          if [ -z "$REF" ]; then
+            [ -f toolkit.version ] || { echo "::error::no toolkit-ref input and no toolkit.version"; exit 1; }
+            REF=$(tr -d '\r\357\273\277' < toolkit.version | grep -vE '^[[:space:]]*(#|$)' | head -1 | tr -d ' \t')
+          fi
+          [[ "$REF" =~ ^[0-9a-fA-F]{40}$ ]] || { echo "::error::pin must be a full 40-char SHA for hosted CI (got '$REF')"; exit 1; }
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+
+  hosted-python:
+    needs: hosted-pin
+    # Run even if hosted-pin fails so the required check fails instead of skipping.
+    if: ${{ !cancelled() }}
+    name: hosted-python (${{ matrix.os }}, no game data)
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      D2R_RUST_TOOLKIT: ${{ github.workspace }}/.d2r-rust-toolkit
+      D2R_RUST_TOOLKIT_STRICT: '1'
+    steps:
+      - name: Pin job failed
+        if: ${{ needs.hosted-pin.result != 'success' }}
+        run: exit 1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4.3.1
+        with:
+          repository: ${{ inputs.toolkit-repository }}
+          ref: ${{ needs.hosted-pin.outputs.ref }}
+          path: .d2r-rust-toolkit
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5.6.0
+        with:
+          python-version: ${{ inputs.python-version }}
+      - name: Extra packages
+        if: ${{ inputs.requirements != '' }}
+        env:
+          REQUIREMENTS: ${{ inputs.requirements }}
+        run: python -m pip install --quiet --disable-pip-version-check $REQUIREMENTS
+      - name: Validate mod.toml via rustkit check-manifest
+        if: ${{ inputs.manifest-path != '' }}
+        env:
+          MANIFEST_PATH: ${{ inputs.manifest-path }}
+          STRICT_MANIFEST: ${{ inputs.strict-manifest }}
+        run: |
+          EXTRA_ARGS=()
+          if [ "$STRICT_MANIFEST" = "true" ]; then
+            EXTRA_ARGS+=(--strict)
+          fi
+          PYTHONPATH="$D2R_RUST_TOOLKIT" python -m rustkit check-manifest "$MANIFEST_PATH" "${EXTRA_ARGS[@]}"
+      - name: Python unit tests
+        env:
+          TEST_DIR: ${{ inputs.test-dir }}
+        run: python -m unittest discover -s "$TEST_DIR" -v
+      - name: Tier notice
+        run: |
+          echo "Hosted tier (${{ matrix.os }}): synthetic fixtures and manifest checks only, no game data. Not a game-data parity check." >> "$GITHUB_STEP_SUMMARY"
+
+  hosted-cargo:
+    needs: hosted-pin
+    if: ${{ !cancelled() && inputs.cargo-manifest-path != '' }}
+    name: hosted-cargo (ubuntu-latest, no game data)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Pin job failed
+        if: ${{ needs.hosted-pin.result != 'success' }}
+        run: exit 1
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5  # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Select Rust toolchain
+        env:
+          TOOLCHAIN: ${{ inputs.rust-toolchain }}
+        run: |
+          rustup toolchain install "$TOOLCHAIN" --component clippy
+          rustup default "$TOOLCHAIN"
+      - name: Cargo test and clippy (game-free)
+        env:
+          MANIFEST_PATH: ${{ inputs.cargo-manifest-path }}
+          FEATURES: ${{ inputs.cargo-features }}
+        run: |
+          FEATURE_ARGS=()
+          if [ -n "$FEATURES" ]; then
+            FEATURE_ARGS=(--features "$FEATURES")
+          fi
+          cargo test --manifest-path "$MANIFEST_PATH" "${FEATURE_ARGS[@]}"
+          cargo clippy --manifest-path "$MANIFEST_PATH" --all-targets "${FEATURE_ARGS[@]}" -- -D warnings
+      - name: Tier notice
+        run: |
+          echo "Hosted tier (cargo): game-free unit tests and clippy only. Not a live or game-data parity check." >> "$GITHUB_STEP_SUMMARY"
